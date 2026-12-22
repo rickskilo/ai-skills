@@ -10,3 +10,8 @@ Leia o SKILL.md adequado como contexto ou importe a pasta individual em um clien
 - [freelance-analyzer](skills/freelance-analyzer/SKILL.md) — Avaliar pedidos do 99Freelas antes de propor preço e prazo
 - [requirements-engineer](skills/requirements-engineer/SKILL.md) — Converter briefing de cliente em requisitos verificáveis
 - [spec-writer](skills/spec-writer/SKILL.md) — Escrever especificação de implementação a partir de requisitos
+## Sincronizador para Windows e Linux
+
+[Guia de instalação, prévia e reversão](GUIA.md) • [Baixar repositório](https://github.com/rickskilo/ai-skills/archive/refs/heads/main.zip)
+
+Com Python 3.10 ou posterior, extraia a pasta e execute `python3 skills_sync.py` ou `py -3 skills_sync.py` para listar o catálogo local. O modo de prévia não altera as skills. A consulta ao GitHub é opcional. Revise o conteúdo antes de instalar.
