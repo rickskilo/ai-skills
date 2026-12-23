@@ -1,6 +1,6 @@
 ---
-name: "humanizador-ptbr"
-description: "Use ao escrever ou revisar e-mails, mensagens, propostas e textos em português do Brasil, para que soem naturais e sem vícios de IA, sem mudar o que dizem."
+name: humanizador-ptbr
+description: Use ao escrever ou revisar e-mails, mensagens, propostas e textos em português do Brasil, para que soem naturais e sem vícios de IA, sem mudar o que dizem.
 ---
 
 # Humanizador PT-BR
