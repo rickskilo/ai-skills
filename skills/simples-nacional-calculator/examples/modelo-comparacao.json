@@ -1,0 +1,73 @@
+{
+  "casos": [
+    {
+      "nome": "Preencher",
+      "argumentos": {
+        "competencia": "2026-08",
+        "rbt12": "0.00",
+        "rba": "0.00",
+        "rba-anterior": "0.00",
+        "comissao": "0.00",
+        "servico": "0.00",
+        "produto": "0.00",
+        "servicos": [
+          "0.00:III"
+        ],
+        "revendas": [
+          "0.00:st"
+        ],
+        "folha12": "0.00",
+        "regime-receita": "competencia",
+        "janela-confirmada": "2025-08:2026-07",
+        "escopo-normal-confirmado": false
+      },
+      "pgdas_total": null
+    },
+    {
+      "nome": "Preencher",
+      "argumentos": {
+        "competencia": "2026-09",
+        "rbt12": "0.00",
+        "rba": "0.00",
+        "rba-anterior": "0.00",
+        "comissao": "0.00",
+        "servico": "0.00",
+        "produto": "0.00",
+        "servicos": [
+          "0.00:III"
+        ],
+        "revendas": [
+          "0.00:st"
+        ],
+        "folha12": "0.00",
+        "regime-receita": "competencia",
+        "janela-confirmada": "2025-09:2026-08",
+        "escopo-normal-confirmado": false
+      },
+      "pgdas_total": null
+    },
+    {
+      "nome": "Preencher",
+      "argumentos": {
+        "competencia": "2026-10",
+        "rbt12": "0.00",
+        "rba": "0.00",
+        "rba-anterior": "0.00",
+        "comissao": "0.00",
+        "servico": "0.00",
+        "produto": "0.00",
+        "servicos": [
+          "0.00:III"
+        ],
+        "revendas": [
+          "0.00:st"
+        ],
+        "folha12": "0.00",
+        "regime-receita": "competencia",
+        "janela-confirmada": "2025-10:2026-09",
+        "escopo-normal-confirmado": false
+      },
+      "pgdas_total": null
+    }
+  ]
+}

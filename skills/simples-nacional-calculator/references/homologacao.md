@@ -1,11 +1,11 @@
-# Checklist de homologação — 23/12/2026 | ChatGPT | v2.0
+# Checklist de homologação — 23/12/2026 | ChatGPT | v2.1
 - [ ] Confirmar opção Simples e situação fiscal, CNAEs, contratos, documentação e anexos por atividade.
 - [ ] Confirmar qualificação de operações de conta alheia, serviços de TI, instalações e revenda; separar notas com tratamentos distintos.
 - [ ] Confirmar cálculo FS12 e RBT12, dados e janela em ambos os anos; conferir RBA anterior e atual.
 - [ ] Confirmar se empresa usou caixa em 2026; conciliar recebíveis de 31/12, segregação, tributação anterior e não duplicidade.
 - [ ] Confirmar recibo de opção regular IBS/CBS para 1º semestre de 2027, se aplicável; avaliar março/2027.
 - [ ] Conferir tabelas e percentuais por faixa e arredondamentos contra sistema oficial, incluindo limite ISS e recolhimento fora do DAS.
-- [ ] Confrontar ao menos três competências reais de 2026 com PGDAS-D, e em 2027 com PGDAS-RTC quando disponível; documentar valores por receita, diferenças e causas.
+- [ ] Confrontar ao menos três competências reais de 2026 com PGDAS-D, e em 2027 com PGDAS-RTC quando disponível; documentar valores por receita, diferenças e causas. Usar scripts/comparar_pgdas.py.
 - [ ] Verificar NCM, ICMS-ST, monofásico, retenções, operações públicas, exportações, exceções e tributos externos; casos não suportados não podem ser apurados pelo motor.
 - [ ] Validar bases e créditos do regime regular por documento; comparar impactos comerciais, financeiros e operacionais.
 - [ ] Revisar a Resolução 196 no DOU e alterações posteriores; revisar fontes e versão da configuração.

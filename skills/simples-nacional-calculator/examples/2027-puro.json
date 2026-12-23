@@ -1,5 +1,5 @@
 {
-  "versao": "2.0.0",
+  "versao": "2.1.0",
   "competencia": "2027-01",
   "status": "calculo_condicionado",
   "homologado": false,
@@ -26,7 +26,10 @@
       "cbs_dentro_das": "136.63",
       "ibs_dentro_das": "1.54",
       "cbs_excluida_das": null,
-      "ibs_excluido_das": null
+      "ibs_excluido_das": null,
+      "iss_excluido_das": null,
+      "icms_excluido_das": null,
+      "pis_cofins_excluidos_das": null
     },
     "servico": {
       "anexo": "III",
@@ -40,7 +43,10 @@
       "cbs_dentro_das": "204.95",
       "ibs_dentro_das": "2.30",
       "cbs_excluida_das": null,
-      "ibs_excluido_das": null
+      "ibs_excluido_das": null,
+      "iss_excluido_das": null,
+      "icms_excluido_das": null,
+      "pis_cofins_excluidos_das": null
     },
     "produto": {
       "anexo": "I",
@@ -54,7 +60,10 @@
       "cbs_dentro_das": "40.78",
       "ibs_dentro_das": "0.45",
       "cbs_excluida_das": null,
-      "ibs_excluido_das": null
+      "ibs_excluido_das": null,
+      "iss_excluido_das": null,
+      "icms_excluido_das": null,
+      "pis_cofins_excluidos_das": null
     }
   },
   "das_total": "2286.00",

@@ -1,4 +1,10 @@
 # Histórico de versões
+## 2.1.0 — 23/12/2026 — Claude
+- Vários serviços com enquadramentos diferentes na mesma execução (--servicos), com ISS retido por item.
+- Revenda com ICMS-ST e, em 2026, PIS/Cofins monofásicos (--revendas).
+- Partilha de ISS, ICMS e PIS/Cofins nas tabelas; ISS retido não usa o teto de 5% na quinta faixa.
+- Comparador com o PGDAS-D (scripts/comparar_pgdas.py), que exige três competências distintas.
+- Compatível com os argumentos da 2.0.0. Não homologado.
 ## 2.0.0 — 23/12/2026 — ChatGPT
 - Adaptada uma implementação inicial gerada com DeepSeek. A edição pública contém somente código e documentação genéricos. Revisão independente das tabelas e regras dos quatro anexos.
 - Decimal, códigos de retorno, JSON bloqueado com total nulo, validação de entradas e competência; janela defasada em 2027.

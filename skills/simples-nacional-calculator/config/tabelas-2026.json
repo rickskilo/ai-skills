@@ -1,6 +1,6 @@
 {
   "ano": 2026,
-  "versao": "2.0.0",
+  "versao": "2.1.0",
   "revisao": "2026-12-23",
   "fonte": "LC 123/2006",
   "anexos": {
@@ -8,128 +8,158 @@
       {
         "limite": "180000",
         "nominal_pct": "4",
-        "deducao": "0"
+        "deducao": "0",
+        "icms_partilha_pct": "34.00",
+        "pis_cofins_partilha_pct": "15.50"
       },
       {
         "limite": "360000",
         "nominal_pct": "7.3",
-        "deducao": "5940"
+        "deducao": "5940",
+        "icms_partilha_pct": "34.00",
+        "pis_cofins_partilha_pct": "15.50"
       },
       {
         "limite": "720000",
         "nominal_pct": "9.5",
-        "deducao": "13860"
+        "deducao": "13860",
+        "icms_partilha_pct": "33.50",
+        "pis_cofins_partilha_pct": "15.50"
       },
       {
         "limite": "1800000",
         "nominal_pct": "10.7",
-        "deducao": "22500"
+        "deducao": "22500",
+        "icms_partilha_pct": "33.50",
+        "pis_cofins_partilha_pct": "15.50"
       },
       {
         "limite": "3600000",
         "nominal_pct": "14.3",
-        "deducao": "87300"
+        "deducao": "87300",
+        "icms_partilha_pct": "33.50",
+        "pis_cofins_partilha_pct": "15.50"
       },
       {
         "limite": "4800000",
         "nominal_pct": "19",
-        "deducao": "378000"
+        "deducao": "378000",
+        "icms_partilha_pct": "0",
+        "pis_cofins_partilha_pct": "34.40"
       }
     ],
     "III": [
       {
         "limite": "180000",
         "nominal_pct": "6",
-        "deducao": "0"
+        "deducao": "0",
+        "iss_partilha_pct": "33.50"
       },
       {
         "limite": "360000",
         "nominal_pct": "11.2",
-        "deducao": "9360"
+        "deducao": "9360",
+        "iss_partilha_pct": "32.00"
       },
       {
         "limite": "720000",
         "nominal_pct": "13.5",
-        "deducao": "17640"
+        "deducao": "17640",
+        "iss_partilha_pct": "32.50"
       },
       {
         "limite": "1800000",
         "nominal_pct": "16",
-        "deducao": "35640"
+        "deducao": "35640",
+        "iss_partilha_pct": "32.50"
       },
       {
         "limite": "3600000",
         "nominal_pct": "21",
-        "deducao": "125640"
+        "deducao": "125640",
+        "iss_partilha_pct": "33.50"
       },
       {
         "limite": "4800000",
         "nominal_pct": "33",
-        "deducao": "648000"
+        "deducao": "648000",
+        "iss_partilha_pct": "0"
       }
     ],
     "IV": [
       {
         "limite": "180000",
         "nominal_pct": "4.5",
-        "deducao": "0"
+        "deducao": "0",
+        "iss_partilha_pct": "44.50"
       },
       {
         "limite": "360000",
         "nominal_pct": "9",
-        "deducao": "8100"
+        "deducao": "8100",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "720000",
         "nominal_pct": "10.2",
-        "deducao": "12420"
+        "deducao": "12420",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "1800000",
         "nominal_pct": "14",
-        "deducao": "39780"
+        "deducao": "39780",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "3600000",
         "nominal_pct": "22",
-        "deducao": "183780"
+        "deducao": "183780",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "4800000",
         "nominal_pct": "33",
-        "deducao": "828000"
+        "deducao": "828000",
+        "iss_partilha_pct": "0"
       }
     ],
     "V": [
       {
         "limite": "180000",
         "nominal_pct": "15.5",
-        "deducao": "0"
+        "deducao": "0",
+        "iss_partilha_pct": "14.00"
       },
       {
         "limite": "360000",
         "nominal_pct": "18",
-        "deducao": "4500"
+        "deducao": "4500",
+        "iss_partilha_pct": "17.00"
       },
       {
         "limite": "720000",
         "nominal_pct": "19.5",
-        "deducao": "9900"
+        "deducao": "9900",
+        "iss_partilha_pct": "19.00"
       },
       {
         "limite": "1800000",
         "nominal_pct": "20.5",
-        "deducao": "17100"
+        "deducao": "17100",
+        "iss_partilha_pct": "21.00"
       },
       {
         "limite": "3600000",
         "nominal_pct": "23",
-        "deducao": "62100"
+        "deducao": "62100",
+        "iss_partilha_pct": "23.50"
       },
       {
         "limite": "4800000",
         "nominal_pct": "30.5",
-        "deducao": "540000"
+        "deducao": "540000",
+        "iss_partilha_pct": "0"
       }
     ]
   }

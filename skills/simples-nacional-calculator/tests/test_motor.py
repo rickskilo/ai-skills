@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from decimal import Decimal as D
 from pathlib import Path
@@ -16,7 +17,8 @@ def run(year=2026, **kw):
     for k,v in args.items():
         if v is None or v is False: continue
         cmd.append("--"+k)
-        if v is not True: cmd.append(str(v))
+        if isinstance(v,list): cmd.extend(v)
+        elif v is not True: cmd.append(str(v))
     r=subprocess.run(cmd,capture_output=True,text=True,check=False)
     return r.returncode,json.loads(r.stdout)
 
@@ -91,5 +93,59 @@ class Motor(unittest.TestCase):
         self.assertEqual(l["cbs_excluida_das"],"290.23")
     def test_partilha_III_alteracao_227(self):
         self.assertEqual(tabela(2027)["III"][2]["cbs_partilha_pct"],"16.41")
+
+    def test_varios_servicos(self):
+        code,r=run(comissao="0",servico="0",produto="0",servico_anexo=None,folha12="60000",servicos=["5000:III","3000:IV","2000:FATOR-R"])
+        self.assertEqual(code,0)
+        self.assertEqual([r["receitas"][f"servicos_{i}"]["das"] for i in (1,2,3)],["404.00","189.00","330.00"])
+        self.assertEqual(r["das_total"],"923.00")
+    def test_servicos_fator_r_exige_folha(self): self.assertEqual(run(comissao="0",folha12=None,servicos=["1000:FATOR-R"])[0],2)
+    def test_servicos_contam_na_rba(self): self.assertEqual(run(servicos=["0.01:III"])[0],2)
+    def test_iss_retido(self):
+        _,r=run(comissao="0",servico="0",produto="0",servicos=["10000:III:iss-retido"])
+        self.assertEqual(r["das_total"],"549.44");self.assertEqual(r["receitas"]["servicos_1"]["iss_excluido_das"],"258.56")
+    def test_iss_retido_nao_usa_teto(self):
+        l,_=linha(2026,"III",D("3600000"),D("10000"),False,iss_retido=True)
+        self.assertEqual(l["das"],"1164.42")
+        l,_=linha(2027,"III",D("3600000"),D("10000"),True,iss_retido=True)
+        self.assertEqual(l["cbs_excluida_das"],"270.18")
+    def test_iss_retido_hibrido(self):
+        _,r=run(2027,comissao="0",servico="0",produto="0",servicos=["10000:III:iss-retido"],hibrido=True)
+        self.assertEqual(r["das_total"],"411.27")
+    def test_st_monofasico(self):
+        _,r=run(comissao="0",servico="0",produto="0",revendas=["5000:st","5000:monofasico","5000:st:monofasico"])
+        self.assertEqual([r["receitas"][f"revendas_{i}"]["das"] for i in (1,2,3)],["175.56","224.77","134.33"])
+    def test_monofasico_2027(self):
+        self.assertEqual(run(2027,produto="0",revendas=["5000:monofasico"])[0],2)
+        self.assertEqual(run(2027,produto="0",revendas=["5000:st"])[0],0)
+    def test_itens_invalidos(self):
+        for k,v in [("servicos","1000"),("servicos","1000:II"),("servicos","1000:III:x"),("servicos","-1:III"),("revendas","1000"),("revendas","1000:x"),("revendas","1000:st:st")]:
+            with self.subTest(v=v): self.assertEqual(run(**{k:[v]})[0],2)
+    def test_partilha_coerente(self):
+        for i in range(5):
+            r=tabela(2027)["I"][i]
+            self.assertEqual(D(r["cbs_partilha_pct"])+D(r["ibs_partilha_pct"]),D(tabela(2026)["I"][i]["pis_cofins_partilha_pct"]))
+            for a in ("III","IV","V"): self.assertEqual(tabela(2026)[a][i]["iss_partilha_pct"],tabela(2027)[a][i]["iss_partilha_pct"])
+
+class Comparador(unittest.TestCase):
+    def comparar(self,*totais,repetir=False):
+        base={"competencia":"2026-01","rbt12":"300000","rba":"30000","rba-anterior":"300000","comissao":"10000","servico":"15000","produto":"5000","folha12":"90000","servico-anexo":"III","regime-receita":"competencia","janela-confirmada":"2025-01:2025-12","escopo-normal-confirmado":True}
+        meses=[("2026-01","2025-01:2025-12"),("2026-02","2025-02:2026-01"),("2026-03","2025-03:2026-02")]
+        if repetir: meses=meses[:1]*3
+        casos=[{"nome":f"caso {i}","argumentos":{**base,"competencia":meses[i][0],"janela-confirmada":meses[i][1]},"pgdas_total":t} for i,t in enumerate(totais)]
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"c.json"; p.write_text(json.dumps({"casos":casos}),encoding="utf-8")
+            r=subprocess.run([sys.executable,str(ROOT/"scripts"/"comparar_pgdas.py"),str(p)],capture_output=True,text=True,check=False)
+        return r.returncode,json.loads(r.stdout)
+    def test_confere(self):
+        code,r=self.comparar("2286.00","2286.01","2285.99");self.assertEqual(code,0);self.assertEqual(r["resultado"],"conferem")
+    def test_diverge(self):
+        code,r=self.comparar("2286.00","2286.00","2300.00");self.assertEqual(code,1);self.assertEqual(r["casos"][2]["diferenca"],"-14.00")
+    def test_insuficiente(self):
+        self.assertEqual(self.comparar("2286.00")[1]["resultado"],"insuficiente")
+        self.assertEqual(self.comparar("2286.00","2286.00",None)[1]["resultado"],"insuficiente")
+    def test_mesma_competencia_repetida(self):
+        code,r=self.comparar("2286.00","2286.00","2286.00",repetir=True)
+        self.assertEqual(code,1);self.assertEqual(r["resultado"],"insuficiente");self.assertEqual(r["competencias_distintas"],1)
 
 if __name__=="__main__": unittest.main()

@@ -24,5 +24,8 @@ Data de consulta: 23/12/2026 | Autoria: ChatGPT | Versão 2.0.0
 - Anexo IV: CPP fora do DAS; 20% isolado não representa toda a carga previdenciária, dependente da folha e demais incidências.
 - Partilha CBS/IBS ordinária por faixa está em config/2027; não há porcentagem genérica. Para teto ISS, III e IV usam repartição especial da quinta faixa. Valores finais da CLI dependem de dados e arredondamento, ainda sem confronto com sistema oficial.
 
+- ISS retido, ICMS-ST e monofásico (v2.1.0): desconsidera-se no DAS o percentual do tributo já retido ou recolhido (LC 123, art. 18, § 4º-A; Res. CGSN 140, art. 25, §§ 6º, 8º e 9º). Com ISS retido, não se aplica a redistribuição do teto de 5% (art. 25, § 9º, II): usa-se a partilha comum da quinta faixa. Partilha de 2026 conferida com o texto da LC 155/2016 no portal da Câmara em 23/12/2026. Para 2027, a extensão da regra de ISS retido e ICMS-ST à nova partilha precisa de confirmação da contadora.
+- Continuam bloqueados: órgãos públicos (regras próprias de CBS/IBS em 2027) e cessão/locação de mão de obra, em regra vedada no Simples e dependente de análise do contrato.
+
 ## Governança
 Antes de cada exercício revisar legislação oficial e regras vigentes na competência; manter histórico de configuração, data, autoria e testes. Não alterar constantes a pedido de um usuário sem fonte. O escopo não é auditoria integral das obrigações fiscais da empresa.

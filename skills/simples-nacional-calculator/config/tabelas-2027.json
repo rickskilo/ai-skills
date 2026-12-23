@@ -1,6 +1,6 @@
 {
   "ano": 2027,
-  "versao": "2.0.0",
+  "versao": "2.1.0",
   "revisao": "2026-12-23",
   "fonte": "LC 214/2025, anexos XVIII, XX, XXI, XXII; LC 227/2026; Res. CGSN 196/2026",
   "anexos": {
@@ -10,42 +10,48 @@
         "nominal_pct": "4",
         "deducao": "0",
         "cbs_partilha_pct": "15.33",
-        "ibs_partilha_pct": "0.17"
+        "ibs_partilha_pct": "0.17",
+        "icms_partilha_pct": "34.00"
       },
       {
         "limite": "360000",
         "nominal_pct": "7.3",
         "deducao": "5940",
         "cbs_partilha_pct": "15.33",
-        "ibs_partilha_pct": "0.17"
+        "ibs_partilha_pct": "0.17",
+        "icms_partilha_pct": "34.00"
       },
       {
         "limite": "720000",
         "nominal_pct": "9.5",
         "deducao": "13860",
         "cbs_partilha_pct": "15.33",
-        "ibs_partilha_pct": "0.17"
+        "ibs_partilha_pct": "0.17",
+        "icms_partilha_pct": "33.50"
       },
       {
         "limite": "1800000",
         "nominal_pct": "10.7",
         "deducao": "22500",
         "cbs_partilha_pct": "15.33",
-        "ibs_partilha_pct": "0.17"
+        "ibs_partilha_pct": "0.17",
+        "icms_partilha_pct": "33.50"
       },
       {
         "limite": "3600000",
         "nominal_pct": "14.3",
         "deducao": "87300",
         "cbs_partilha_pct": "15.33",
-        "ibs_partilha_pct": "0.17"
+        "ibs_partilha_pct": "0.17",
+        "icms_partilha_pct": "33.50"
       },
       {
         "limite": "4800000",
         "nominal_pct": "18.9",
         "deducao": "378000",
         "cbs_partilha_pct": "34.02",
-        "ibs_partilha_pct": "0"
+        "ibs_partilha_pct": "0",
+        "icms_partilha_pct": "0"
       }
     ],
     "III": [
@@ -54,42 +60,48 @@
         "nominal_pct": "6",
         "deducao": "0",
         "cbs_partilha_pct": "15.43",
-        "ibs_partilha_pct": "0.17"
+        "ibs_partilha_pct": "0.17",
+        "iss_partilha_pct": "33.50"
       },
       {
         "limite": "360000",
         "nominal_pct": "11.2",
         "deducao": "9360",
         "cbs_partilha_pct": "16.91",
-        "ibs_partilha_pct": "0.19"
+        "ibs_partilha_pct": "0.19",
+        "iss_partilha_pct": "32.00"
       },
       {
         "limite": "720000",
         "nominal_pct": "13.5",
         "deducao": "17640",
         "cbs_partilha_pct": "16.41",
-        "ibs_partilha_pct": "0.19"
+        "ibs_partilha_pct": "0.19",
+        "iss_partilha_pct": "32.50"
       },
       {
         "limite": "1800000",
         "nominal_pct": "16",
         "deducao": "35640",
         "cbs_partilha_pct": "16.41",
-        "ibs_partilha_pct": "0.19"
+        "ibs_partilha_pct": "0.19",
+        "iss_partilha_pct": "32.50"
       },
       {
         "limite": "3600000",
         "nominal_pct": "21",
         "deducao": "125640",
         "cbs_partilha_pct": "15.43",
-        "ibs_partilha_pct": "0.17"
+        "ibs_partilha_pct": "0.17",
+        "iss_partilha_pct": "33.50"
       },
       {
         "limite": "4800000",
         "nominal_pct": "32.9",
         "deducao": "648000",
         "cbs_partilha_pct": "19.29",
-        "ibs_partilha_pct": "0"
+        "ibs_partilha_pct": "0",
+        "iss_partilha_pct": "0"
       }
     ],
     "IV": [
@@ -98,42 +110,48 @@
         "nominal_pct": "4.5",
         "deducao": "0",
         "cbs_partilha_pct": "21.26",
-        "ibs_partilha_pct": "0.24"
+        "ibs_partilha_pct": "0.24",
+        "iss_partilha_pct": "44.50"
       },
       {
         "limite": "360000",
         "nominal_pct": "9",
         "deducao": "8100",
         "cbs_partilha_pct": "24.73",
-        "ibs_partilha_pct": "0.27"
+        "ibs_partilha_pct": "0.27",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "720000",
         "nominal_pct": "10.2",
         "deducao": "12420",
         "cbs_partilha_pct": "23.74",
-        "ibs_partilha_pct": "0.26"
+        "ibs_partilha_pct": "0.26",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "1800000",
         "nominal_pct": "14",
         "deducao": "39780",
         "cbs_partilha_pct": "22.75",
-        "ibs_partilha_pct": "0.25"
+        "ibs_partilha_pct": "0.25",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "3600000",
         "nominal_pct": "22",
         "deducao": "183780",
         "cbs_partilha_pct": "21.76",
-        "ibs_partilha_pct": "0.24"
+        "ibs_partilha_pct": "0.24",
+        "iss_partilha_pct": "40.00"
       },
       {
         "limite": "4800000",
         "nominal_pct": "32.9",
         "deducao": "828000",
         "cbs_partilha_pct": "24.70",
-        "ibs_partilha_pct": "0"
+        "ibs_partilha_pct": "0",
+        "iss_partilha_pct": "0"
       }
     ],
     "V": [
@@ -142,42 +160,48 @@
         "nominal_pct": "15.5",
         "deducao": "0",
         "cbs_partilha_pct": "16.96",
-        "ibs_partilha_pct": "0.19"
+        "ibs_partilha_pct": "0.19",
+        "iss_partilha_pct": "14.00"
       },
       {
         "limite": "360000",
         "nominal_pct": "18",
         "deducao": "4500",
         "cbs_partilha_pct": "16.96",
-        "ibs_partilha_pct": "0.19"
+        "ibs_partilha_pct": "0.19",
+        "iss_partilha_pct": "17.00"
       },
       {
         "limite": "720000",
         "nominal_pct": "19.5",
         "deducao": "9900",
         "cbs_partilha_pct": "17.95",
-        "ibs_partilha_pct": "0.20"
+        "ibs_partilha_pct": "0.20",
+        "iss_partilha_pct": "19.00"
       },
       {
         "limite": "1800000",
         "nominal_pct": "20.5",
         "deducao": "17100",
         "cbs_partilha_pct": "18.94",
-        "ibs_partilha_pct": "0.21"
+        "ibs_partilha_pct": "0.21",
+        "iss_partilha_pct": "21.00"
       },
       {
         "limite": "3600000",
         "nominal_pct": "23",
         "deducao": "62100",
         "cbs_partilha_pct": "16.96",
-        "ibs_partilha_pct": "0.19"
+        "ibs_partilha_pct": "0.19",
+        "iss_partilha_pct": "23.50"
       },
       {
         "limite": "4800000",
         "nominal_pct": "30.4",
         "deducao": "540000",
         "cbs_partilha_pct": "19.78",
-        "ibs_partilha_pct": "0"
+        "ibs_partilha_pct": "0",
+        "iss_partilha_pct": "0"
       }
     ]
   }
