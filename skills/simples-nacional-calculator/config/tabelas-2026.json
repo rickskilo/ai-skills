@@ -1,0 +1,136 @@
+{
+  "ano": 2026,
+  "versao": "2.0.0",
+  "revisao": "2026-12-23",
+  "fonte": "LC 123/2006",
+  "anexos": {
+    "I": [
+      {
+        "limite": "180000",
+        "nominal_pct": "4",
+        "deducao": "0"
+      },
+      {
+        "limite": "360000",
+        "nominal_pct": "7.3",
+        "deducao": "5940"
+      },
+      {
+        "limite": "720000",
+        "nominal_pct": "9.5",
+        "deducao": "13860"
+      },
+      {
+        "limite": "1800000",
+        "nominal_pct": "10.7",
+        "deducao": "22500"
+      },
+      {
+        "limite": "3600000",
+        "nominal_pct": "14.3",
+        "deducao": "87300"
+      },
+      {
+        "limite": "4800000",
+        "nominal_pct": "19",
+        "deducao": "378000"
+      }
+    ],
+    "III": [
+      {
+        "limite": "180000",
+        "nominal_pct": "6",
+        "deducao": "0"
+      },
+      {
+        "limite": "360000",
+        "nominal_pct": "11.2",
+        "deducao": "9360"
+      },
+      {
+        "limite": "720000",
+        "nominal_pct": "13.5",
+        "deducao": "17640"
+      },
+      {
+        "limite": "1800000",
+        "nominal_pct": "16",
+        "deducao": "35640"
+      },
+      {
+        "limite": "3600000",
+        "nominal_pct": "21",
+        "deducao": "125640"
+      },
+      {
+        "limite": "4800000",
+        "nominal_pct": "33",
+        "deducao": "648000"
+      }
+    ],
+    "IV": [
+      {
+        "limite": "180000",
+        "nominal_pct": "4.5",
+        "deducao": "0"
+      },
+      {
+        "limite": "360000",
+        "nominal_pct": "9",
+        "deducao": "8100"
+      },
+      {
+        "limite": "720000",
+        "nominal_pct": "10.2",
+        "deducao": "12420"
+      },
+      {
+        "limite": "1800000",
+        "nominal_pct": "14",
+        "deducao": "39780"
+      },
+      {
+        "limite": "3600000",
+        "nominal_pct": "22",
+        "deducao": "183780"
+      },
+      {
+        "limite": "4800000",
+        "nominal_pct": "33",
+        "deducao": "828000"
+      }
+    ],
+    "V": [
+      {
+        "limite": "180000",
+        "nominal_pct": "15.5",
+        "deducao": "0"
+      },
+      {
+        "limite": "360000",
+        "nominal_pct": "18",
+        "deducao": "4500"
+      },
+      {
+        "limite": "720000",
+        "nominal_pct": "19.5",
+        "deducao": "9900"
+      },
+      {
+        "limite": "1800000",
+        "nominal_pct": "20.5",
+        "deducao": "17100"
+      },
+      {
+        "limite": "3600000",
+        "nominal_pct": "23",
+        "deducao": "62100"
+      },
+      {
+        "limite": "4800000",
+        "nominal_pct": "30.5",
+        "deducao": "540000"
+      }
+    ]
+  }
+}
