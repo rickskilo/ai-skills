@@ -1,0 +1,66 @@
+{
+  "versao": "2.0.0",
+  "competencia": "2026-01",
+  "status": "calculo_condicionado",
+  "homologado": false,
+  "janela_rbt12_fs12": [
+    "2025-01",
+    "2025-12"
+  ],
+  "regime_receita": "competencia",
+  "rbt12": "300000.00",
+  "rba": "30000.00",
+  "rba_anterior": "300000.00",
+  "folha12": "60000.00",
+  "fator_r_pct": "20.000000",
+  "receitas": {
+    "comissao": {
+      "anexo": "V",
+      "faixa": 2,
+      "base": "10000.00",
+      "nominal_pct": "18",
+      "deducao": "4500",
+      "aliquota_efetiva_tabela_pct": "16.500000",
+      "aliquota_efetiva_das_pct": "16.500000",
+      "das": "1650.00",
+      "cbs_dentro_das": null,
+      "ibs_dentro_das": null,
+      "cbs_excluida_das": null,
+      "ibs_excluido_das": null
+    },
+    "servico": {
+      "anexo": "III",
+      "faixa": 2,
+      "base": "15000.00",
+      "nominal_pct": "11.2",
+      "deducao": "9360",
+      "aliquota_efetiva_tabela_pct": "8.080000",
+      "aliquota_efetiva_das_pct": "8.080000",
+      "das": "1212.00",
+      "cbs_dentro_das": null,
+      "ibs_dentro_das": null,
+      "cbs_excluida_das": null,
+      "ibs_excluido_das": null
+    },
+    "produto": {
+      "anexo": "I",
+      "faixa": 2,
+      "base": "5000.00",
+      "nominal_pct": "7.3",
+      "deducao": "5940",
+      "aliquota_efetiva_tabela_pct": "5.320000",
+      "aliquota_efetiva_das_pct": "5.320000",
+      "das": "266.00",
+      "cbs_dentro_das": null,
+      "ibs_dentro_das": null,
+      "cbs_excluida_das": null,
+      "ibs_excluido_das": null
+    }
+  },
+  "das_total": "3128.00",
+  "estimativa_regime_regular": null,
+  "avisos": [
+    "Não homologado; conferir com contadora e PGDAS-D/PGDAS-RTC.",
+    "Somente operações ordinárias no mercado interno; valores não incluem outros tributos ou encargos."
+  ]
+}
