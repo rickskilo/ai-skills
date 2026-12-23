@@ -1,8 +1,8 @@
 # AI Skills
 
-Sete rotinas em português para análise de projetos, desenvolvimento orientado por especificações e revisão de textos. Versão 1.0 • 22/12/2026.
+Oito skills em português para análise de projetos, desenvolvimento orientado por especificações, revisão de textos e simulações tributárias. Versão 1.1 • 23/12/2026.
 
-Leia o SKILL.md adequado como contexto ou importe a pasta individual em um cliente compatível. Não são necessários scripts ou credenciais.
+Leia o SKILL.md adequado como contexto ou importe a pasta individual em um cliente compatível. As rotinas Markdown não exigem scripts ou credenciais; a calculadora exige Python 3.10+ e a pasta completa.
 
 - [test-engineer](skills/test-engineer/SKILL.md) — Planejar e executar testes de requisitos de software
 - [code-reviewer](skills/code-reviewer/SKILL.md) — Revisar mudanças de código contra um escopo e seus testes
@@ -11,6 +11,8 @@ Leia o SKILL.md adequado como contexto ou importe a pasta individual em um clien
 - [requirements-engineer](skills/requirements-engineer/SKILL.md) — Converter briefing de cliente em requisitos verificáveis
 - [spec-writer](skills/spec-writer/SKILL.md) — Escrever especificação de implementação a partir de requisitos
 - [humanizador-ptbr](skills/humanizador-ptbr/SKILL.md) — Revisar textos em português do Brasil para tirar vícios de IA. Adaptado de [blader/humanizer](https://github.com/blader/humanizer), de Siqi Chen, sob [licença MIT](skills/humanizador-ptbr/LICENSE)
+- [simples-nacional-calculator](skills/simples-nacional-calculator/SKILL.md) — Calcular e simular DAS do Simples Nacional (2026–2027) com segregação de receitas, Fator R e CBS/IBS. Python 3.10+, [instalação manual da pasta completa](skills/simples-nacional-calculator/README.md); não homologada para uso fiscal. [MIT](skills/simples-nacional-calculator/LICENSE).
+
 ## Sincronizador para Windows e Linux
 
 [Guia de instalação, prévia e reversão](GUIA.md) • [Baixar repositório](https://github.com/rickskilo/ai-skills/archive/refs/heads/main.zip)
