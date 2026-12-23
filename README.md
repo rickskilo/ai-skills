@@ -1,9 +1,10 @@
 # AI Skills
 
-Nove skills em português para análise de projetos, desenvolvimento orientado por especificações, revisão de textos, simulações tributárias e segmentação de CRM. Versão 1.1 • 23/12/2026.
+Dez skills em português para análise de projetos, desenvolvimento orientado por especificações, revisão de textos, simulações tributárias e segmentação de CRM. Versão 1.2 • 23/12/2026.
 
 Leia o SKILL.md adequado como contexto ou importe a pasta individual em um cliente compatível. As rotinas Markdown não exigem scripts ou credenciais; a calculadora e o segmentador exigem Python 3.10+ e a pasta completa.
 
+- [google-drive-documentation](skills/google-drive-documentation/SKILL.md) — Organizar entregas, verificar versões e devolver links. A gravação requer uma conexão autorizada ao Drive.
 - [test-engineer](skills/test-engineer/SKILL.md) — Planejar e executar testes de requisitos de software
 - [code-reviewer](skills/code-reviewer/SKILL.md) — Revisar mudanças de código contra um escopo e seus testes
 - [knowledge-curator](skills/knowledge-curator/SKILL.md) — Preparar registros de projetos para consulta compartilhada e RAG
