@@ -11,9 +11,9 @@ from decimal import Decimal as D, InvalidOperation, localcontext
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from ncm import Tabela
+from ncm import PADRAO, Tabela
 
-VERSION="2.3.0"
+VERSION="2.4.0"
 MAX=5_000_000
 ZERO=D(0)
 REVENDA={"5102","6102","5104","6104","5115","6115","6108"}
@@ -213,7 +213,7 @@ class Leitor:
         for g in grupos.values():
             if g["situacao"] in ("não consta na tabela usada","fora da vigência na competência"):
                 self.alerta(", ".join(g["notas"]),f"NCM {g['ncm']} ({g['produto']}): {g['situacao']}",ncm=g["ncm"])
-        return {"tabela":self.tabela.vigencia,"ato":self.tabela.ato,"produtos":list(grupos.values())}
+        return {"tabela":self.tabela.vigencia,"ato":self.tabela.ato,"aviso":self.tabela.aviso(self.pa),"produtos":list(grupos.values())}
 
     def resultado(self):
         ncm=self.conferir_ncm()
@@ -238,9 +238,9 @@ def main(argv=None):
     p.add_argument("--cnpj",required=True,help="CNPJ da empresa, só números ou com pontuação.")
     p.add_argument("--competencia",required=True,help="AAAA-MM")
     p.add_argument("--anexo",action="append",default=[],metavar="CODIGO=ANEXO",help="Anexo confirmado de um código de serviço nacional.")
-    p.add_argument("--tabela-ncm",type=Path,help="JSON oficial da NCM, baixado do Portal Único Siscomex.")
+    p.add_argument("--tabela-ncm",type=Path,default=PADRAO,help="JSON oficial da NCM mais novo que o incluído na skill.")
     a=p.parse_args(argv)
-    try: tabela=Tabela(a.tabela_ncm) if a.tabela_ncm else None
+    try: tabela=Tabela(a.tabela_ncm)
     except ValueError as e: p.error(str(e))
     cnpj=re.sub(r"[.\-/\s]","",a.cnpj).upper()
     if not re.fullmatch(r"[A-Z0-9]{12}\d{2}",cnpj): p.error("CNPJ inválido.")

@@ -92,6 +92,14 @@ class Ncm(unittest.TestCase):
         c,r=ler(nfe([item(),item(2),item(3,ncm="85444200"),item(4,ncm="99999999")],"400.00"),extra=["--tabela-ncm",str(self.p)])
         ps=r["conferencia_ncm"]["produtos"]; self.assertEqual([p["situacao"] for p in ps],["vigente","fora da vigência na competência","não consta na tabela usada"])
         self.assertEqual({p["avaliacao"] for p in ps},{"pendente"}); self.assertEqual(c,0); self.assertEqual(len(r["alertas"]),2)
+    def test_tabela_incluida(self):
+        r=subprocess.run([sys.executable,str(ROOT/"scripts"/"ncm.py"),"--codigo","85176234","--buscar","nobreak"],capture_output=True,text=True); r=json.loads(r.stdout)
+        self.assertIn("switches",r["codigos"][0]["hierarquia"][-1]); self.assertEqual(r["busca"]["candidatos"][0]["ncm"],"85044040")
+        self.assertEqual(ler(nfe([item(ncm="85176234")],"100.00"))[1]["conferencia_ncm"]["produtos"][0]["situacao"],"vigente")
+    def test_aviso_de_idade(self):
+        sys.path.insert(0,str(ROOT/"scripts")); from ncm import Tabela; from datetime import date
+        self.p.write_text(json.dumps({**NCM,"Data_Ultima_Atualizacao_NCM":"Vigente em 23/12/2026"}),encoding="utf-8"); t=Tabela(self.p)
+        self.assertIsNone(t.aviso("2026-12",date(2027,1,5))); self.assertIn("anterior à competência",t.aviso("2027-01",date(2027,1,5))); self.assertIn("mais de 60 dias",t.aviso("2026-12",date(2027,3,1)))
     def test_tabela_invalida(self):
         for t in ("{}","[]","x",'{"Nomenclaturas":[]}'):
             with self.subTest(t=t): self.p.write_text(t); self.assertEqual(self.cli("--codigo","85176259")[0],2)

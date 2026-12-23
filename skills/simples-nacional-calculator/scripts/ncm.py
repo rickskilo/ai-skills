@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consulta a tabela NCM oficial (JSON do Portal Único Siscomex) já baixada. Sem internet.
+"""Consulta a tabela NCM oficial incluída na skill ou outra mais nova em JSON. Sem internet.
 Mostra o que a tabela diz; não decide a classificação."""
 import argparse
 import html
@@ -8,9 +8,12 @@ import math
 import re
 import unicodedata
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
+PADRAO=Path(__file__).resolve().parents[1]/"config"/"ncm-vigente.json"
+URL="https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json"
+VALIDADE=60
 COMUNS={"de","da","do","das","dos","para","com","sem","por","em","ou","e","a","o","as","os","un","und","pc","cx","kit"}
 
 def limpar(s): return re.sub(r"\s+"," ",re.sub(r"<[^>]*>","",html.unescape(s))).strip(" -:")
@@ -42,7 +45,7 @@ def data(s):
     d,m,a=map(int,s.split("/")); return date(a,m,d)
 
 class Tabela:
-    def __init__(self,caminho):
+    def __init__(self,caminho=PADRAO):
         self._indice=None
         try:
             bruto=json.loads(Path(caminho).read_text(encoding="utf-8-sig"))
@@ -51,6 +54,15 @@ class Tabela:
         except (OSError,KeyError,TypeError,AttributeError,ValueError) as e:
             raise ValueError(f"tabela NCM inválida ({type(e).__name__}): use o JSON original do Portal Único Siscomex") from None
         if not any(len(c)==8 for c in self.reg): raise ValueError("tabela NCM inválida: nenhum código de 8 dígitos")
+
+    def aviso(self,mes=None,hoje=None):
+        """Avisa quando a tabela pode não refletir a competência ou está antiga."""
+        m=re.search(r"(\d{2}/\d{2}/\d{4})",self.vigencia)
+        if not m: return "Tabela NCM sem data: baixar a atual em "+URL
+        base=data(m[1])
+        if (hoje or date.today())-base>timedelta(days=VALIDADE): return f"Tabela NCM de {m[1]}, com mais de {VALIDADE} dias: baixar a atual em {URL} e usar --tabela-ncm"
+        if mes and tuple(map(int,mes.split("-")))>(base.year,base.month): return f"Tabela NCM de {m[1]}, anterior à competência {mes}: confirmar se houve mudança em {URL}"
+        return None
 
     def caminho(self,cod): return [self.reg[cod[:n]][0] for n in (2,4,5,6,7,8) if len(cod)>=n and cod[:n] in self.reg]
 
@@ -88,13 +100,13 @@ class Tabela:
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("tabela",type=Path); p.add_argument("--codigo",nargs="+",default=[]); p.add_argument("--buscar",help="Palavras da descrição.")
+    p.add_argument("tabela",type=Path,nargs="?",default=PADRAO,help="JSON oficial mais novo. Padrão: tabela incluída na skill."); p.add_argument("--codigo",nargs="+",default=[]); p.add_argument("--buscar",help="Palavras da descrição.")
     p.add_argument("--limite",type=int,default=15); p.add_argument("--posicao",default="",help="Restringe a busca a um capítulo ou posição, ex.: 85 ou 8517.")
     a=p.parse_args(argv)
     if not a.codigo and not a.buscar: p.error("Informe --codigo ou --buscar.")
     try: t=Tabela(a.tabela)
     except ValueError as e: print(json.dumps({"erro":str(e)},ensure_ascii=False)); return 2
-    print(json.dumps({"tabela":t.vigencia,"ato":t.ato,"codigos":[t.consultar(c) for c in a.codigo],"busca":t.buscar(a.buscar,a.limite,re.sub(r"\D","",a.posicao)) if a.buscar else None},ensure_ascii=False,indent=2))
+    print(json.dumps({"tabela":t.vigencia,"ato":t.ato,"aviso":t.aviso(),"codigos":[t.consultar(c) for c in a.codigo],"busca":t.buscar(a.buscar,a.limite,re.sub(r"\D","",a.posicao)) if a.buscar else None},ensure_ascii=False,indent=2))
     return 0
 
 if __name__=="__main__":

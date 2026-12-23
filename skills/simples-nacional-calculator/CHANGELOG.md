@@ -1,4 +1,6 @@
 # Histórico de versões
+## 2.4.0 — 23/12/2026 — Claude
+- Tabela NCM oficial de 23/12/2026 incluída, com aviso quando estiver antiga ou anterior à competência.
 ## 2.3.0 — 23/12/2026 — Claude
 - Conferência do NCM contra a tabela oficial (--tabela-ncm), busca por descrição (scripts/ncm.py) e roteiro para o assistente comparar código e produto. Leitura e busca conferidas com a tabela oficial de 23/12/2026 (Res. Gecex 948/2026); notas fictícias.
 ## 2.2.0 — 23/12/2026 — Claude

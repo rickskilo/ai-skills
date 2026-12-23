@@ -1,5 +1,6 @@
 casos-reais*
-ncm*.json
+/ncm*.json
+/Tabela_NCM*.json
 __pycache__/
 *.xml
 *.pdf

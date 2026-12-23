@@ -1,4 +1,4 @@
-# Calculadora DAS do Simples Nacional 2.3.0
+# Calculadora DAS do Simples Nacional 2.4.0
 
 **23/12/2026 · autoria da revisão: ChatGPT · desenvolvimento original: DeepSeek**
 **Estado: candidato à revisão independente; não homologado para fins fiscais.** Esta versão pública é limitada a comércio de revenda, comissão de intermediação e serviços dos Anexos III, IV e V, com ISS retido, ICMS-ST e, em 2026, monofásico.
@@ -44,11 +44,11 @@ python3 scripts/ler_notas.py pasta-com-xml --cnpj 11222333000181 --competencia 2
 Lê NF-e, NFC-e e NFS-e do padrão nacional, sem internet. Soma as receitas por tratamento e aponta contradição entre CFOP e CSOSN, NCM incompleto, CFOP que não combina com o destino, falta de CEST na ST, ISS retido, notas canceladas, repetidas ou fora do mês. Com as notas de compra, avisa quando um NCM entrou com ST ou monofásico e saiu tributado. Havendo pendência, não sugere os argumentos do motor.
 
 ### Conferir se o NCM combina com o produto
-Baixe a tabela em https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json e acrescente `--tabela-ncm ncm.json` ao comando acima. O leitor informa se o código existe, se vale na competência e o que ele descreve, do capítulo ao item. O assistente compara com o produto e responde combina, duvidoso ou não combina. Para procurar alternativas:
+A tabela oficial de 23/12/2026 (Resolução Gecex 948/2026) já vem na pasta. O leitor informa se o código existe, se vale na competência e o que ele descreve, do capítulo ao item. O assistente compara com o produto e responde combina, duvidoso ou não combina. Para procurar alternativas:
 ```bash
-python3 scripts/ncm.py ncm.json --buscar "aparelhos para roteamento"
+python3 scripts/ncm.py --buscar "aparelhos para roteamento"
 ```
-A tabela só traz códigos vigentes na data em que foi baixada. O script não faz a comparação sozinho: ela é uma opinião do assistente, sujeita a erro, e não substitui a classificação por profissional ou consulta à Receita.
+A tabela muda ao longo do ano e só traz códigos vigentes na data em que foi baixada. O script avisa quando ela tem mais de 60 dias ou é anterior à competência. Para atualizar, baixe o JSON em https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json e use `--tabela-ncm ARQUIVO`. O script não faz a comparação sozinho: ela é uma opinião do assistente, sujeita a erro, e não substitui a classificação por profissional ou consulta à Receita.
 
 ### Limites do leitor
 Não decide se o NCM é o correto, não consulta regra de ST estadual nem a situação da nota na SEFAZ, e não lê PDF nem NFS-e de layout municipal. Os testes usam XML fictício; falta validar com notas reais de emissores diferentes.
