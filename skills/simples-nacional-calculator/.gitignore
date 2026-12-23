@@ -1,2 +1,5 @@
 casos-reais*
 __pycache__/
+*.xml
+*.pdf
+*.zip

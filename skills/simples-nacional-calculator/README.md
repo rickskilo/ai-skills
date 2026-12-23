@@ -1,4 +1,4 @@
-# Calculadora DAS do Simples Nacional 2.1.0
+# Calculadora DAS do Simples Nacional 2.2.0
 
 **23/12/2026 · autoria da revisão: ChatGPT · desenvolvimento original: DeepSeek**
 **Estado: candidato à revisão independente; não homologado para fins fiscais.** Esta versão pública é limitada a comércio de revenda, comissão de intermediação e serviços dos Anexos III, IV e V, com ISS retido, ICMS-ST e, em 2026, monofásico.
@@ -37,6 +37,14 @@ python3 scripts/calcular_das.py --competencia 2027-01 --rbt12 300000 --rba 30000
 ```
 Acrescentar --hibrido para DAS residual estimado usando a repartição legal, ou --hibrido --base-cbs 30000 --base-ibs 30000 --credito-cbs 0 --credito-ibs 0 para uma simulação fictícia regular sem créditos. As bases não são derivadas automaticamente da receita do Simples; os créditos devem ser verificados pela contabilidade. As alíquotas padrão regulares de 2027 são 10,4% CBS e 0,1% IBS, não equivalem à carga efetiva de todas as operações.
 
+## Ler notas fiscais em XML
+```bash
+python3 scripts/ler_notas.py pasta-com-xml --cnpj 11222333000181 --competencia 2026-10 --anexo 010701=FATOR-R
+```
+Lê NF-e, NFC-e e NFS-e do padrão nacional, sem internet. Soma as receitas por tratamento e aponta contradição entre CFOP e CSOSN, NCM incompleto, CFOP que não combina com o destino, falta de CEST na ST, ISS retido, notas canceladas, repetidas ou fora do mês. Com as notas de compra, avisa quando um NCM entrou com ST ou monofásico e saiu tributado. Havendo pendência, não sugere os argumentos do motor.
+
+Não diz se o NCM é o correto para o produto, não consulta tabela oficial, regra de ST estadual nem a situação da nota na SEFAZ, e não lê PDF nem NFS-e de layout municipal. Os testes usam XML fictício; falta validar com notas reais de emissores diferentes.
+
 ## Comparar com o PGDAS-D
 Copie examples/modelo-comparacao.json para casos-reais.json, preencha os argumentos e o total oficial (sem multa e juros) de pelo menos três competências distintas e execute:
 ```bash
@@ -53,7 +61,7 @@ A partilha CBS/IBS de 2027 é calculada para o DAS ordinário inclusive teto ISS
 - SKILL.md: instruções universais de operação.
 - references/homologacao.md: checklist de validação profissional.
 - config/: dados por exercício.
-- scripts/: motor Python e comparador com o PGDAS-D.
+- scripts/: motor Python, leitor de notas e comparador com o PGDAS-D.
 - tests/: testes unitários e CLI.
 - references/: fontes e regras.
 - examples/: saídas fictícias reais do motor.

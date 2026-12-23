@@ -1,4 +1,7 @@
 # Histórico de versões
+## 2.2.0 — 23/12/2026 — Claude
+- Leitor de XML (scripts/ler_notas.py): NF-e, NFC-e e NFS-e nacional, com conferência de CFOP, NCM, CSOSN, ST, monofásico e ISS retido.
+- Instruções para arquivos arrastados no chat. Testado somente com XML fictício.
 ## 2.1.0 — 23/12/2026 — Claude
 - Vários serviços com enquadramentos diferentes na mesma execução (--servicos), com ISS retido por item.
 - Revenda com ICMS-ST e, em 2026, PIS/Cofins monofásicos (--revendas).

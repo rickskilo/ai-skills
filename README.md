@@ -11,7 +11,7 @@ Leia o SKILL.md adequado como contexto ou importe a pasta individual em um clien
 - [requirements-engineer](skills/requirements-engineer/SKILL.md) — Converter briefing de cliente em requisitos verificáveis
 - [spec-writer](skills/spec-writer/SKILL.md) — Escrever especificação de implementação a partir de requisitos
 - [humanizador-ptbr](skills/humanizador-ptbr/SKILL.md) — Revisar textos em português do Brasil para tirar vícios de IA. Adaptado de [blader/humanizer](https://github.com/blader/humanizer), de Siqi Chen, sob [licença MIT](skills/humanizador-ptbr/LICENSE)
-- [simples-nacional-calculator](skills/simples-nacional-calculator/SKILL.md) — Calcular e simular DAS do Simples Nacional (2026–2027) com vários serviços, ISS retido, ICMS-ST, Fator R e CBS/IBS. Python 3.10+, [instalação manual da pasta completa](skills/simples-nacional-calculator/README.md); não homologada para uso fiscal. [MIT](skills/simples-nacional-calculator/LICENSE).
+- [simples-nacional-calculator](skills/simples-nacional-calculator/SKILL.md) — Calcular e simular DAS do Simples Nacional (2026–2027) com vários serviços, ISS retido, ICMS-ST, Fator R e CBS/IBS, e conferir CFOP, NCM e CSOSN em XML de notas. Python 3.10+, [instalação manual da pasta completa](skills/simples-nacional-calculator/README.md); não homologada para uso fiscal. [MIT](skills/simples-nacional-calculator/LICENSE).
 
 ## Sincronizador para Windows e Linux
 

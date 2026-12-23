@@ -1,4 +1,5 @@
-# Checklist de homologação — 23/12/2026 | ChatGPT | v2.1
+# Checklist de homologação — 23/12/2026 | ChatGPT | v2.2
+- [ ] Validar o leitor de notas com XML reais de emissores diferentes e conferir as somas com o sistema emissor.
 - [ ] Confirmar opção Simples e situação fiscal, CNAEs, contratos, documentação e anexos por atividade.
 - [ ] Confirmar qualificação de operações de conta alheia, serviços de TI, instalações e revenda; separar notas com tratamentos distintos.
 - [ ] Confirmar cálculo FS12 e RBT12, dados e janela em ambos os anos; conferir RBA anterior e atual.
