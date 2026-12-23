@@ -3,7 +3,7 @@ import argparse, json, os, re, shutil, tempfile, urllib.request
 from pathlib import Path
 
 TARGETS={'codex':'.agents','antigravity':'.agents','claude':'.claude','copilot':'.github','qwen':'.qwen','aider':'ai-context','hermes':'.hermes'}
-MANUAL_ONLY={'simples-nacional-calculator'}
+MANUAL_ONLY={'simples-nacional-calculator','segmentador-crm'}
 ROOT=Path(__file__).resolve().parent
 API='https://api.github.com/repos/rickskilo/ai-skills'
 def fetch(url):
