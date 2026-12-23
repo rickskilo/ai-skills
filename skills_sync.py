@@ -3,6 +3,7 @@ import argparse, json, os, re, shutil, tempfile, urllib.request
 from pathlib import Path
 
 TARGETS={'codex':'.agents','antigravity':'.agents','claude':'.claude','copilot':'.github','qwen':'.qwen','aider':'ai-context','hermes':'.hermes'}
+MANUAL_ONLY={'simples-nacional-calculator'}
 ROOT=Path(__file__).resolve().parent
 API='https://api.github.com/repos/rickskilo/ai-skills'
 def fetch(url):
@@ -21,10 +22,12 @@ def sources(remote, names):
     else:
         rev='local'
         paths=[p.relative_to(ROOT).as_posix() for p in (ROOT/'skills').glob('*/SKILL.md')]
+    manual=set(names)&MANUAL_ONLY
+    if manual: raise ValueError('Instalação manual da pasta completa obrigatória: '+', '.join(sorted(manual)))
     out={}
     for path in paths:
         m=re.fullmatch('skills/([a-z0-9]+(?:-[a-z0-9]+)*)/SKILL.md',path)
-        if not m or (names and m[1] not in names): continue
+        if not m or m[1] in MANUAL_ONLY or (names and m[1] not in names): continue
         body=fetch('https://raw.githubusercontent.com/rickskilo/ai-skills/'+rev+'/'+path) if remote else (ROOT/path).read_text(encoding='utf8')
         body=body.replace('\r\n','\n')
         meta=body.split('---\n',2)
@@ -79,7 +82,7 @@ def main():
         rev,items='histórico',dict.fromkeys(a.skill)
     else: rev,items=sources(a.github,a.skill)
     if a.apply and not a.target: cli.error('Escolha --target')
-    lines=['Execução' if a.apply else 'Prévia',rev,'Catálogo: '+', '.join(sorted(items))]
+    lines=['Execução' if a.apply else 'Prévia',rev,'Catálogo Markdown: '+', '.join(sorted(items)), 'Instalação manual (pasta completa): '+', '.join(sorted(MANUAL_ONLY))]
     for cmd in ['codex','claude','agy','code','qwen','aider','hermes','cursor','gemini']:
         lines.append(cmd+' • '+str(shutil.which(cmd) or 'ausente do PATH'))
     folders={(Path.home() if t=='hermes' else a.project).resolve()/TARGETS[t]/'skills' for t in a.target}
