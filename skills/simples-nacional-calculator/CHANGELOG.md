@@ -1,6 +1,6 @@
 # Histórico de versões
 ## 2.3.0 — 23/12/2026 — Claude
-- Conferência do NCM contra a tabela oficial (--tabela-ncm), busca por descrição (scripts/ncm.py) e roteiro para o assistente comparar código e produto. Testado com recorte fictício da tabela.
+- Conferência do NCM contra a tabela oficial (--tabela-ncm), busca por descrição (scripts/ncm.py) e roteiro para o assistente comparar código e produto. Leitura e busca conferidas com a tabela oficial de 23/12/2026 (Res. Gecex 948/2026); notas fictícias.
 ## 2.2.0 — 23/12/2026 — Claude
 - Leitor de XML (scripts/ler_notas.py): NF-e, NFC-e e NFS-e nacional, com conferência de CFOP, NCM, CSOSN, ST, monofásico e ISS retido.
 - Instruções para arquivos arrastados no chat. Testado somente com XML fictício.

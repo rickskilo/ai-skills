@@ -4,8 +4,10 @@ Mostra o que a tabela diz; não decide a classificação."""
 import argparse
 import html
 import json
+import math
 import re
 import unicodedata
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -25,11 +27,23 @@ def palavras(s):
         if p not in out: out.append(p)
     return out
 
+def sem_acento(s): return "".join(c for c in unicodedata.normalize("NFD",s.lower()) if not unicodedata.combining(c))
+
+def expandir(texto):
+    """Troca nome comercial pelas palavras da nomenclatura. Mantém o resto do texto."""
+    mapa=json.loads((Path(__file__).resolve().parents[1]/"config"/"termos-comerciais.json").read_text(encoding="utf-8"))["termos"]
+    alvo=sem_acento(texto); usados=[]; extra=[]
+    for nome in sorted(mapa,key=len,reverse=True):
+        padrao=r"(?<![a-z0-9])"+re.escape(sem_acento(nome))+r"(?![a-z0-9])"
+        if re.search(padrao,alvo): alvo=re.sub(padrao," ",alvo); usados.append(nome); extra.append(mapa[nome])
+    return palavras(" ".join(extra+[alvo])),usados
+
 def data(s):
     d,m,a=map(int,s.split("/")); return date(a,m,d)
 
 class Tabela:
     def __init__(self,caminho):
+        self._indice=None
         try:
             bruto=json.loads(Path(caminho).read_text(encoding="utf-8-sig"))
             self.vigencia=str(bruto.get("Data_Ultima_Atualizacao_NCM","não informada")); self.ato=str(bruto.get("Ato","não informado"))
@@ -51,24 +65,36 @@ class Tabela:
             if r[1]>=fim or r[2]<ini: sit="fora da vigência na competência"
         return {"ncm":cod,"situacao":sit,"hierarquia":self.caminho(cod)}
 
-    def buscar(self,texto,limite=15):
-        termos=palavras(texto); achados=[]
-        for c in self.reg:
-            if len(c)!=8: continue
-            cam=self.caminho(c); folha=set(palavras(" ".join(cam[2:]))); tudo=set(palavras(" ".join(cam)))
-            n=sum(t in tudo for t in termos)
-            if n: achados.append((-n,-sum(t in folha for t in termos),c,cam))
-        return [{"ncm":c,"termos_encontrados":-n,"hierarquia":cam} for n,_,c,cam in sorted(achados,key=lambda x:x[:3])[:limite]]
+    def buscar(self,texto,limite=15,posicao=""):
+        """Pontua mais as palavras raras na tabela e as que aparecem perto do código, não no capítulo."""
+        if self._indice is None:
+            self._indice={}
+            for c in self.reg:
+                if len(c)!=8: continue
+                niveis=[(3,self.reg[c][0])]+[(2,self.reg[c[:n]][0]) for n in (7,6,5) if c[:n] in self.reg]+([(1,self.reg[c[:4]][0])] if c[:4] in self.reg else [])
+                pesos={}
+                for peso,d in niveis:
+                    for p in palavras(d): pesos[p]=max(peso,pesos.get(p,0))
+                self._indice[c]=pesos
+            self._freq=Counter(p for w in self._indice.values() for p in w)
+        termos,usados=expandir(texto); total=len(self._indice); achados=[]
+        idf={t:math.log(total/self._freq[t]) for t in termos if self._freq[t]}
+        for c,pesos in self._indice.items():
+            if not c.startswith(posicao): continue
+            hits=[t for t in idf if t in pesos]
+            if hits: achados.append((-sum(idf[t]*(1+pesos[t]/3) for t in hits),c,hits))
+        return {"nomes_comerciais_traduzidos":usados,"palavras_fora_da_tabela":[t for t in termos if t not in idf],
+            "candidatos":[{"ncm":c,"palavras":h,"hierarquia":self.caminho(c)[1:]} for _,c,h in sorted(achados)[:limite]]}
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("tabela",type=Path); p.add_argument("--codigo",nargs="+",default=[]); p.add_argument("--buscar",help="Palavras da descrição.")
-    p.add_argument("--limite",type=int,default=15)
+    p.add_argument("--limite",type=int,default=15); p.add_argument("--posicao",default="",help="Restringe a busca a um capítulo ou posição, ex.: 85 ou 8517.")
     a=p.parse_args(argv)
     if not a.codigo and not a.buscar: p.error("Informe --codigo ou --buscar.")
     try: t=Tabela(a.tabela)
     except ValueError as e: print(json.dumps({"erro":str(e)},ensure_ascii=False)); return 2
-    print(json.dumps({"tabela":t.vigencia,"ato":t.ato,"codigos":[t.consultar(c) for c in a.codigo],"busca":t.buscar(a.buscar,a.limite) if a.buscar else []},ensure_ascii=False,indent=2))
+    print(json.dumps({"tabela":t.vigencia,"ato":t.ato,"codigos":[t.consultar(c) for c in a.codigo],"busca":t.buscar(a.buscar,a.limite,re.sub(r"\D","",a.posicao)) if a.buscar else None},ensure_ascii=False,indent=2))
     return 0
 
 if __name__=="__main__":

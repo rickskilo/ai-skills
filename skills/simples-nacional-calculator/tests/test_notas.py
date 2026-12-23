@@ -85,8 +85,9 @@ class Ncm(unittest.TestCase):
         r=self.cli("--codigo","8517.62.59","85176299")[1]["codigos"]
         self.assertEqual(r[0]["hierarquia"][-1],"Outros"); self.assertEqual(len(r[0]["hierarquia"]),6); self.assertEqual(r[1]["situacao"],"não consta na tabela usada")
     def test_busca(self):
-        self.assertEqual(self.cli("--buscar","cabo de conexão")[1]["busca"][0]["ncm"],"85444200")
-        self.assertEqual(self.cli("--buscar","roteador wifi")[1]["busca"][0]["ncm"],"85176259")
+        self.assertEqual(self.cli("--buscar","cabo de conexão")[1]["busca"]["candidatos"][0]["ncm"],"85444200")
+        self.assertEqual(self.cli("--buscar","patch cord")[1]["busca"]["candidatos"][0]["ncm"],"85444200")
+        r=self.cli("--buscar","cabo xyzzy","--posicao","85.17")[1]["busca"]; self.assertEqual(r["candidatos"],[]); self.assertIn("xyzzy",r["palavras_fora_da_tabela"])
     def test_leitor_com_tabela(self):
         c,r=ler(nfe([item(),item(2),item(3,ncm="85444200"),item(4,ncm="99999999")],"400.00"),extra=["--tabela-ncm",str(self.p)])
         ps=r["conferencia_ncm"]["produtos"]; self.assertEqual([p["situacao"] for p in ps],["vigente","fora da vigência na competência","não consta na tabela usada"])

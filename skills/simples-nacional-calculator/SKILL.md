@@ -30,7 +30,7 @@ Quando houver XML, ZIP ou PDF de notas no chat:
    - **duvidoso**: falta informação (material, função, uso, potência, se é peça ou aparelho completo) ou há outro código plausível;
    - **não combina**: a hierarquia descreve outra coisa.
 4. Descrição genérica ou só com código interno é sempre duvidoso. Perguntar o que decide a classificação ou pedir a ficha técnica do fabricante.
-5. Em duvidoso ou não combina, procurar alternativas com `python3 scripts/ncm.py ncm.json --buscar "palavras"`. A busca é literal: tentar os termos técnicos da nomenclatura, não só o nome comercial. Apresentar até três candidatos que existam na tabela, dizendo o que confirmaria cada um.
+5. Em duvidoso ou não combina, procurar alternativas com `python3 scripts/ncm.py ncm.json --buscar "palavras"`. A busca é por palavras e traduz alguns nomes comerciais de TI (config/termos-comerciais.json); tentar também os termos técnicos e restringir com `--posicao 85`. A ordem dos resultados não indica qual é o certo. Apresentar até três candidatos que existam na tabela, dizendo o que confirmaria cada um.
 6. Comparar também com o NCM das notas de compra do mesmo produto. Diferença é motivo para perguntar, não prova: o fornecedor também erra.
 7. Nunca dizer que o NCM está correto. A decisão depende das regras de interpretação, das notas de seção e capítulo e de soluções de consulta, que não estão na tabela. Encaminhar à contadora; em caso relevante, a consulta formal é à Receita Federal. Não calcular imposto com NCM sugerido.
 
