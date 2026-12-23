@@ -1,0 +1,52 @@
+# Calculadora DAS do Simples Nacional 2.0.0
+
+**23/12/2026 · autoria da revisão: ChatGPT · desenvolvimento original: DeepSeek**
+**Estado: candidato à revisão independente; não homologado para fins fiscais.** Esta versão pública é limitada a comércio de revenda, comissão de intermediação e um tipo de serviço ordinário por execução.
+
+## Instalação e portabilidade
+Descompacte preservando a pasta simples-nacional-calculator. Python 3.10+ instalado, sem pacotes adicionais. Claude Code: copie-a para ~/.claude/skills/ (somente depois da revisão). Codex e outros agentes com suporte a Agent Skills: importe a pasta conforme a documentação da versão instalada; agentes sem suporte podem ler SKILL.md e executar o script localmente. Não foi instalada nem testada em cada produto. No Windows substitua python3 por py -3 ou python. Não há conexão com Receita, bancos, OAuth ou APIs.
+
+## Executar
+Na raiz da pasta:
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/calcular_das.py --help
+```
+O exemplo no SKILL.md é fictício. A lista de opções mudou deliberadamente: não é compatível com a CLI 1.x. Todos os valores monetários devem usar ponto decimal, sem milhares e até duas casas. Não passe dados reais em um terminal compartilhado. A competência e a janela são obrigatórias; RBA e três bases são obrigatórias para evitar omissões silenciosas.
+
+| Campo | Conteúdo |
+|---|---|
+| competencia | mês do PA (2026 ou 2027) |
+| rbt12 | receita bruta ao longo da janela legal, não apenas de uma categoria |
+| folha12 | folha conforme definição fiscal, na mesma janela, necessária para Fator R |
+| rba / rba-anterior | acumulado auferido de janeiro até PA e total do ano anterior |
+| comissao / servico / produto | bases ordinárias tributáveis do PA, segundo regime de receita |
+| servico-anexo | III, IV ou FATOR-R; exige decisão externa |
+| regime-receita | caixa ou competencia em 2026; só competencia em 2027 |
+| janela-confirmada | início:fim da janela RBT12/FS12 |
+| escopo-normal-confirmado | declaração explícita das condições do SKILL.md |
+| transicao-caixa-confirmada | dezembro/2026: confirmação de inclusão de recebíveis não tributados |
+| hibrido | simulação de opção regular em 2027 |
+| base-cbs/base-ibs/credito-cbs/credito-ibs | quatro valores expressos, validados ou hipóteses assumidas; todos opcionais em conjunto |
+
+### Exemplo 2027 puro
+```bash
+python3 scripts/calcular_das.py --competencia 2027-01 --rbt12 300000 --rba 30000 --rba-anterior 300000 --comissao 10000 --servico 15000 --produto 5000 --folha12 90000 --servico-anexo III --regime-receita competencia --janela-confirmada 2025-12:2026-11 --escopo-normal-confirmado
+```
+Acrescentar --hibrido para DAS residual estimado usando a repartição legal, ou --hibrido --base-cbs 30000 --base-ibs 30000 --credito-cbs 0 --credito-ibs 0 para uma simulação fictícia regular sem créditos. As bases não são derivadas automaticamente da receita do Simples; os créditos devem ser verificados pela contabilidade. As alíquotas padrão regulares de 2027 são 10,4% CBS e 0,1% IBS, não equivalem à carga efetiva de todas as operações.
+
+## Limites deliberados
+Motor de escopo reduzido: empresas maduras; comércio/serviço no mercado interno; RBT12, RBA de ambos os anos até 3,6 mi. A sexta faixa consta na configuração para auditoria e testes da fórmula, mas não é habilitada pela CLI. Isso evita sugerir DAS sem conhecer o momento de efeitos do excesso e o recolhimento separado de IBS/ICMS/ISS. Não calcula Anexo II, exportações, benefícios, múltiplos tipos de serviço simultâneos, contratos públicos, retenção, ST, monofásico, compensações, ajustes de NF, juros/multas, mínimo de arrecadação/transportes de saldo, CPP externa, tributos fora do DAS, créditos reais, split payment ou escrituração. Não efetua apuração por documentos nem verifica se os dados são verdadeiros. A opção de escopo é uma atestação do usuário, jamais homologação.
+
+A partilha CBS/IBS de 2027 é calculada para o DAS ordinário inclusive teto ISS nos anexos III/IV; os demais tributos não são detalhados. Valores em centavos arredondados por linha (ROUND_HALF_UP), total soma as linhas; conferir diferenças de centavos com a metodologia oficial. O cálculo não reproduz todo o PGDAS-D/PGDAS-RTC. Não extrapole as tabelas para exercícios posteriores.
+
+## Arquivos
+- SKILL.md: instruções universais de operação.
+- references/homologacao.md: checklist de validação profissional.
+- config/: dados por exercício.
+- scripts/: motor Python.
+- tests/: testes unitários e CLI.
+- references/: fontes e regras.
+- examples/: saídas fictícias reais do motor.
+
+Licença MIT (ver LICENSE); não inserir dados reais de clientes ou empresas no repositório. Exemplos integralmente fictícios.
