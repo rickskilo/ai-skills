@@ -29,5 +29,7 @@ Data de consulta: 23/12/2026 | Autoria: ChatGPT | Versão 2.0.0
 
 - Leitor de notas (v2.2.0): 5405/6404 com CSOSN 500 indicam contribuinte substituído (ICMS já recolhido). 5403/6403 indicam substituto e não são tratados como ST já recolhida. Campos da NFS-e conferidos com os XSD 1.02 reproduzidos em [PyNFSeNacional](https://github.com/Gomes343/PyNFSeNacional). CST 04 de PIS/Cofins é a declaração do emitente, não prova de que o NCM é monofásico.
 
+- CNAE (v2.5.0): Resolução CGSN 140/2018, art. 8º, §§ 1º e 2º, Anexos VI e VII. Listas extraídas de reproduções dos anexos ([VI](https://itcnet.com.br/anexos/legislacoes/federal/2018/resolucaoCGSN140_anexoVI.pdf), [VII](https://www.lefisc.com.br/sn/arquivos/ambiguos.htm)) e conferidas na quantidade com outra fonte. Regras: [Perguntas e Respostas da Receita](https://www8.receita.fazenda.gov.br/simplesnacional/arquivos/manual/perguntaosn.pdf), 2.3 a 2.5. Não foi encontrada alteração nas partes lidas da Resolução 190/2026; a 196/2026 não pôde ser aberta para esta conferência.
+
 ## Governança
 Antes de cada exercício revisar legislação oficial e regras vigentes na competência; manter histórico de configuração, data, autoria e testes. Não alterar constantes a pedido de um usuário sem fonte. O escopo não é auditoria integral das obrigações fiscais da empresa.

@@ -1,4 +1,6 @@
 # Histórico de versões
+## 2.5.0 — 23/12/2026 — Claude
+- Verificação de CNAE impeditivo e ambíguo (scripts/cnae.py), com os Anexos VI e VII da Resolução CGSN 140/2018.
 ## 2.4.0 — 23/12/2026 — Claude
 - Tabela NCM oficial de 23/12/2026 incluída, com aviso quando estiver antiga ou anterior à competência.
 ## 2.3.0 — 23/12/2026 — Claude

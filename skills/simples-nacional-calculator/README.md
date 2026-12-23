@@ -1,4 +1,4 @@
-# Calculadora DAS do Simples Nacional 2.4.0
+# Calculadora DAS do Simples Nacional 2.5.0
 
 **23/12/2026 · autoria da revisão: ChatGPT · desenvolvimento original: DeepSeek**
 **Estado: candidato à revisão independente; não homologado para fins fiscais.** Esta versão pública é limitada a comércio de revenda, comissão de intermediação e serviços dos Anexos III, IV e V, com ISS retido, ICMS-ST e, em 2026, monofásico.
@@ -36,6 +36,12 @@ O exemplo no SKILL.md é fictício. A lista de opções mudou deliberadamente: n
 python3 scripts/calcular_das.py --competencia 2027-01 --rbt12 300000 --rba 30000 --rba-anterior 300000 --comissao 10000 --servico 15000 --produto 5000 --folha12 90000 --servico-anexo III --regime-receita competencia --janela-confirmada 2025-12:2026-11 --escopo-normal-confirmado
 ```
 Acrescentar --hibrido para DAS residual estimado usando a repartição legal, ou --hibrido --base-cbs 30000 --base-ibs 30000 --credito-cbs 0 --credito-ibs 0 para uma simulação fictícia regular sem créditos. As bases não são derivadas automaticamente da receita do Simples; os créditos devem ser verificados pela contabilidade. As alíquotas padrão regulares de 2027 são 10,4% CBS e 0,1% IBS, não equivalem à carga efetiva de todas as operações.
+
+## Verificar CNAE impeditivo ou ambíguo
+```bash
+python3 scripts/cnae.py 6204-0/00 9511-8/00 4751-2/01
+```
+Informe todos os CNAEs do CNPJ. O script consulta os 101 códigos impeditivos (Anexo VI) e os 22 ambíguos (Anexo VII) da Resolução CGSN 140/2018. Não define o anexo de tributação nem verifica outros impedimentos.
 
 ## Ler notas fiscais em XML
 ```bash

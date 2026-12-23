@@ -1,4 +1,5 @@
 # Checklist de homologação — 23/12/2026 | ChatGPT | v2.2
+- [ ] Conferir as listas de CNAE com os Anexos VI e VII vigentes no site da Receita, inclusive após a Resolução CGSN 196/2026.
 - [ ] Validar o leitor de notas com XML reais de emissores diferentes e conferir as somas com o sistema emissor.
 - [ ] Confirmar opção Simples e situação fiscal, CNAEs, contratos, documentação e anexos por atividade.
 - [ ] Confirmar qualificação de operações de conta alheia, serviços de TI, instalações e revenda; separar notas com tratamentos distintos.

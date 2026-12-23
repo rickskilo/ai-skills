@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from ncm import PADRAO, Tabela
 
-VERSION="2.4.0"
+VERSION="2.5.0"
 MAX=5_000_000
 ZERO=D(0)
 REVENDA={"5102","6102","5104","6104","5115","6115","6108"}

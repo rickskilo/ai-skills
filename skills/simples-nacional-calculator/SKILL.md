@@ -3,7 +3,7 @@ name: simples-nacional-calculator
 description: Calcular e simular DAS do Simples Nacional de empresas com receitas ordinárias no mercado interno para 2026 e 2027, segregando comissão, serviços e revenda, Fator R e CBS/IBS. Ler XML de NF-e, NFC-e e NFS-e anexados e conferir CFOP, NCM, CSOSN, ST e ISS retido. Usar para conferência tributária e planejamento, nunca para apuração oficial sem homologação.
 ---
 
-# Calculadora DAS do Simples Nacional — v2.4.0
+# Calculadora DAS do Simples Nacional — v2.5.0
 
 ## Restrições indispensáveis
 - Ler [references/legislacao.md](references/legislacao.md), [references/homologacao.md](references/homologacao.md) e [README.md](README.md).
@@ -11,6 +11,14 @@ description: Calcular e simular DAS do Simples Nacional de empresas com receitas
 - Tratar legislação oficial como fonte normativa, e o script como implementação aritmética. Conferir vigência antes de usar. Se estiver desatualizado, interromper e solicitar revisão.
 - Nunca emitir, transmitir ou pagar DAS, declarar tributos, alterar opções ou acessar dados fiscais sem autorização específica. Não solicitar senhas, certificados ou chaves.
 - Mesmo com testes aprovados, informar **não homologado pela contadora**. Não apresentar estimativa como obrigação a pagar.
+
+## Verificar os CNAEs
+Quando a pessoa enviar o cartão CNPJ, perguntar se pode estar no Simples ou for a primeira análise de uma empresa:
+1. Reunir todos os CNAEs, principal e secundários, e executar `python3 scripts/cnae.py 6204-0/00 9511-8/00`.
+2. impeditivo: avisar antes de qualquer cálculo e encaminhar à contadora. Não sugerir apagar o CNAE para contornar: a atividade exercida de fato também conta.
+3. ambiguo: perguntar o que a empresa faz naquele código e lembrar da declaração exigida na opção.
+4. sem_impedimento_por_cnae não significa que a empresa pode optar: repassar os outros impedimentos listados nos avisos.
+5. Nunca deduzir Anexo III, IV, V ou Fator R a partir do CNAE.
 
 ## Notas fiscais anexadas
 Quando houver XML, ZIP ou PDF de notas no chat:
