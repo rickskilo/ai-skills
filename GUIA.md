@@ -9,7 +9,7 @@ python3 skills_sync.py --project "./meu-projeto" --target codex claude --skill s
 python3 skills_sync.py --project "./meu-projeto" --target codex claude --skill spec-writer --apply
 ```
 
-Sem --skill, seleciona todas. O modo local lê o pacote. Para verificar atualizações da main pública, acrescente --github. A consulta usa a API pública e baixa apenas SKILL.md em um único commit por execução. Confira o commit e o conteúdo no GitHub antes de aplicar. Para atualizar, repita a seleção com --github --apply. A main pode mudar entre as consultas. Para fixar uma versão, baixe seu ZIP e use o modo local.
+Sem --skill, seleciona todas as skills exclusivamente Markdown. A skill simples-nacional-calculator exige scripts, tabelas e referências: baixe e copie a pasta completa manualmente (veja [README](skills/simples-nacional-calculator/README.md)); o sincronizador não instala essa skill. O modo local lê o pacote. Para verificar atualizações da main pública, acrescente --github. A consulta usa a API pública e baixa apenas SKILL.md em um único commit por execução. Confira o commit e o conteúdo no GitHub antes de aplicar. Para atualizar, repita a seleção com --github --apply. A main pode mudar entre as consultas. Para fixar uma versão, baixe seu ZIP e use o modo local.
 
 ## Destinos
 - codex e antigravity compartilham .agents/skills no projeto.
