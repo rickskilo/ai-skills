@@ -1,0 +1,80 @@
+{
+  "versao": "2.0.0",
+  "competencia": "2027-01",
+  "status": "estimativa_hibrida",
+  "homologado": false,
+  "janela_rbt12_fs12": [
+    "2025-12",
+    "2026-11"
+  ],
+  "regime_receita": "competencia",
+  "rbt12": "300000.00",
+  "rba": "30000.00",
+  "rba_anterior": "300000.00",
+  "folha12": "90000.00",
+  "fator_r_pct": "30.000000",
+  "receitas": {
+    "comissao": {
+      "anexo": "III",
+      "faixa": 2,
+      "base": "10000.00",
+      "nominal_pct": "11.2",
+      "deducao": "9360",
+      "aliquota_efetiva_tabela_pct": "8.080000",
+      "aliquota_efetiva_das_pct": "6.698320",
+      "das": "669.83",
+      "cbs_dentro_das": null,
+      "ibs_dentro_das": null,
+      "cbs_excluida_das": "136.63",
+      "ibs_excluido_das": "1.54"
+    },
+    "servico": {
+      "anexo": "III",
+      "faixa": 2,
+      "base": "15000.00",
+      "nominal_pct": "11.2",
+      "deducao": "9360",
+      "aliquota_efetiva_tabela_pct": "8.080000",
+      "aliquota_efetiva_das_pct": "6.698320",
+      "das": "1004.75",
+      "cbs_dentro_das": null,
+      "ibs_dentro_das": null,
+      "cbs_excluida_das": "204.95",
+      "ibs_excluido_das": "2.30"
+    },
+    "produto": {
+      "anexo": "I",
+      "faixa": 2,
+      "base": "5000.00",
+      "nominal_pct": "7.3",
+      "deducao": "5940",
+      "aliquota_efetiva_tabela_pct": "5.320000",
+      "aliquota_efetiva_das_pct": "4.495400",
+      "das": "224.77",
+      "cbs_dentro_das": null,
+      "ibs_dentro_das": null,
+      "cbs_excluida_das": "40.78",
+      "ibs_excluido_das": "0.45"
+    }
+  },
+  "das_total": "1899.35",
+  "estimativa_regime_regular": {
+    "base_cbs": "30000.00",
+    "base_ibs": "30000.00",
+    "credito_cbs_informado": "0.00",
+    "credito_ibs_informado": "0.00",
+    "cbs_aliquota_padrao_pct": "10.4",
+    "ibs_aliquota_padrao_pct": "0.1",
+    "cbs_a_pagar_estimada": "3120.00",
+    "ibs_a_pagar_estimado": "30.00",
+    "saldo_credor_cbs_estimado": "0.00",
+    "saldo_credor_ibs_estimado": "0.00",
+    "das_mais_cbs_ibs_estimados": "5049.35"
+  },
+  "avisos": [
+    "Não homologado; conferir com contadora e PGDAS-D/PGDAS-RTC.",
+    "Somente operações ordinárias no mercado interno; valores não incluem outros tributos ou encargos.",
+    "Competência: verificar emissão, operações sem NF/no prazo e evitar duplicidade de receitas já tributadas em dezembro/2026.",
+    "DAS residual calculado com partilha legal; regime regular é simulação, não apuração. Não inclui CPP/ICMS/ISS externos nem ajustes de competências."
+  ]
+}
