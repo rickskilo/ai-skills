@@ -1,6 +1,6 @@
 # AI Skills
 
-Seis rotinas em português para análise de projetos e desenvolvimento orientado por especificações. Versão 1.0 • 22/12/2026.
+Sete rotinas em português para análise de projetos, desenvolvimento orientado por especificações e revisão de textos. Versão 1.0 • 22/12/2026.
 
 Leia o SKILL.md adequado como contexto ou importe a pasta individual em um cliente compatível. Não são necessários scripts ou credenciais.
 
@@ -10,6 +10,7 @@ Leia o SKILL.md adequado como contexto ou importe a pasta individual em um clien
 - [freelance-analyzer](skills/freelance-analyzer/SKILL.md) — Avaliar pedidos do 99Freelas antes de propor preço e prazo
 - [requirements-engineer](skills/requirements-engineer/SKILL.md) — Converter briefing de cliente em requisitos verificáveis
 - [spec-writer](skills/spec-writer/SKILL.md) — Escrever especificação de implementação a partir de requisitos
+- [humanizador-ptbr](skills/humanizador-ptbr/SKILL.md) — Revisar textos em português do Brasil para tirar vícios de IA. Adaptado de [blader/humanizer](https://github.com/blader/humanizer), de Siqi Chen, sob [licença MIT](skills/humanizador-ptbr/LICENSE)
 ## Sincronizador para Windows e Linux
 
 [Guia de instalação, prévia e reversão](GUIA.md) • [Baixar repositório](https://github.com/rickskilo/ai-skills/archive/refs/heads/main.zip)
