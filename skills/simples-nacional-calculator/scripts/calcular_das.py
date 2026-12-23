@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal as D, ROUND_HALF_UP, localcontext
 from pathlib import Path
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 ROOT = Path(__file__).resolve().parents[1]
 CENT = D("0.01")
 ZERO = D("0")

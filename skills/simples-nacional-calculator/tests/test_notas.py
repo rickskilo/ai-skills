@@ -70,4 +70,29 @@ class Notas(unittest.TestCase):
         for k,v in a.items(): cmd+=["--"+k]+(v if isinstance(v,list) else [v])
         self.assertEqual(json.loads(subprocess.run(cmd,capture_output=True,text=True).stdout)["das_total"],"815.44")
 
+# Recorte fictício no formato do arquivo oficial.
+NCM={"Data_Ultima_Atualizacao_NCM":"Teste","Ato":"Teste","Nomenclaturas":[{"Codigo":c,"Descricao":d,"Data_Inicio":i,"Data_Fim":"31/12/9999"} for c,d,i in [
+ ("85","Máquinas e aparelhos elétricos","01/04/2022"),("85.17","Aparelhos telefônicos; roteadores","01/04/2022"),("8517.6","- Outros aparelhos:","01/04/2022"),
+ ("8517.62","-- Aparelhos para comutação e roteamento","01/04/2022"),("8517.62.5","Aparelhos para transmissão","01/04/2022"),("8517.62.59","<i>Outros</i>","01/04/2022"),
+ ("85.44","Fios e cabos","01/04/2022"),("8544.42.00","-- Cabos munidos de peças de conexão","01/01/2027")]]}
+class Ncm(unittest.TestCase):
+    def setUp(self):
+        self.d=tempfile.TemporaryDirectory(); self.p=Path(self.d.name)/"ncm.json"; self.p.write_text(json.dumps(NCM),encoding="utf-8")
+    def tearDown(self): self.d.cleanup()
+    def cli(self,*a):
+        r=subprocess.run([sys.executable,str(ROOT/"scripts"/"ncm.py"),str(self.p),*a],capture_output=True,text=True); return r.returncode,json.loads(r.stdout)
+    def test_hierarquia(self):
+        r=self.cli("--codigo","8517.62.59","85176299")[1]["codigos"]
+        self.assertEqual(r[0]["hierarquia"][-1],"Outros"); self.assertEqual(len(r[0]["hierarquia"]),6); self.assertEqual(r[1]["situacao"],"não consta na tabela usada")
+    def test_busca(self):
+        self.assertEqual(self.cli("--buscar","cabo de conexão")[1]["busca"][0]["ncm"],"85444200")
+        self.assertEqual(self.cli("--buscar","roteador wifi")[1]["busca"][0]["ncm"],"85176259")
+    def test_leitor_com_tabela(self):
+        c,r=ler(nfe([item(),item(2),item(3,ncm="85444200"),item(4,ncm="99999999")],"400.00"),extra=["--tabela-ncm",str(self.p)])
+        ps=r["conferencia_ncm"]["produtos"]; self.assertEqual([p["situacao"] for p in ps],["vigente","fora da vigência na competência","não consta na tabela usada"])
+        self.assertEqual({p["avaliacao"] for p in ps},{"pendente"}); self.assertEqual(c,0); self.assertEqual(len(r["alertas"]),2)
+    def test_tabela_invalida(self):
+        for t in ("{}","[]","x",'{"Nomenclaturas":[]}'):
+            with self.subTest(t=t): self.p.write_text(t); self.assertEqual(self.cli("--codigo","85176259")[0],2)
+
 if __name__=="__main__": unittest.main()

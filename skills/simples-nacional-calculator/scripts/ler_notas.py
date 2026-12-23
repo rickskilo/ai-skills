@@ -4,12 +4,16 @@ Não homologado. Trabalha só com arquivos locais, sem internet. Python 3.10+, b
 import argparse
 import json
 import re
+import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from decimal import Decimal as D, InvalidOperation, localcontext
 from pathlib import Path
 
-VERSION="2.2.0"
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from ncm import Tabela
+
+VERSION="2.3.0"
 MAX=5_000_000
 ZERO=D(0)
 REVENDA={"5102","6102","5104","6104","5115","6115","6108"}
@@ -63,7 +67,8 @@ def filho_imposto(imposto,nome):
     return next(iter(g),None) if g is not None else None
 
 class Leitor:
-    def __init__(self,cnpj,competencia,anexos):
+    def __init__(self,cnpj,competencia,anexos,tabela=None):
+        self.tabela=tabela
         self.cnpj,self.pa,self.anexos=cnpj,competencia,anexos
         self.itens=[]; self.entradas=[]; self.pend=[]; self.alertas=[]; self.ignorados=[]; self.vistas=set(); self.notas=0
         self.st_ncm=set(); self.mono_ncm=set()
@@ -118,7 +123,7 @@ class Leitor:
         if pis!=cof: self.alerta(nota,f"CST de PIS ({pis or '-'}) e Cofins ({cof or '-'}) diferentes",**ref)
         e_st=cfop in REVENDA_ST; mono=pis=="04" and cof=="04"
         if e_st and not cest: self.alerta(nota,"venda com ST sem CEST",**ref)
-        reg={"nota":nota,**ref,"descricao":txt(prod,"xProd")[:60],"csosn":csosn or None,"valor":dinheiro(valor),"destino":None}
+        reg={"nota":nota,**ref,"descricao":txt(prod,"xProd")[:120],"csosn":csosn or None,"valor":dinheiro(valor),"destino":None}
         if not conta: reg["destino"]="não compõe o total da nota"
         elif valor<0: self.pendencia(nota,"valor do item negativo",**ref)
         elif cfop not in REVENDA|REVENDA_ST: self.pendencia(nota,MOTIVOS.get(cfop,"CFOP não classificado como revenda: conferir se é receita"),**ref,valor=dinheiro(valor))
@@ -198,7 +203,20 @@ class Leitor:
                 if i["ncm"] in self.st_ncm: self.alerta(i["nota"],"este NCM entrou com ST em nota de compra, mas saiu tributado: possível ICMS pago em dobro",**r)
                 if i["ncm"] in self.mono_ncm: self.alerta(i["nota"],"este NCM entrou como monofásico em nota de compra, mas saiu tributado: possível PIS/Cofins pago em dobro",**r)
 
+    def conferir_ncm(self):
+        if self.tabela is None: return None
+        grupos={}
+        for i in self.itens:
+            if not i.get("ncm"): continue
+            g=grupos.setdefault((i["ncm"],i["descricao"]),{"produto":i["descricao"],**self.tabela.consultar(i["ncm"],self.pa),"avaliacao":"pendente","notas":[]})
+            if i["nota"] not in g["notas"]: g["notas"].append(i["nota"])
+        for g in grupos.values():
+            if g["situacao"] in ("não consta na tabela usada","fora da vigência na competência"):
+                self.alerta(", ".join(g["notas"]),f"NCM {g['ncm']} ({g['produto']}): {g['situacao']}",ncm=g["ncm"])
+        return {"tabela":self.tabela.vigencia,"ato":self.tabela.ato,"produtos":list(grupos.values())}
+
     def resultado(self):
+        ncm=self.conferir_ncm()
         somas=defaultdict(lambda:ZERO)
         for i in self.itens:
             if "_v" in i: somas[i["destino"]]+=i.pop("_v")
@@ -209,9 +227,9 @@ class Leitor:
         if srv: args["servicos"]=srv
         return {"versao":VERSION,"homologado":False,"competencia":self.pa,"status":"com_pendencias" if self.pend else "conferir","notas_de_venda":self.notas,
             "argumentos_sugeridos":None if self.pend else args,"parcial_sem_pendencias":args if self.pend else None,
-            "pendencias":self.pend,"alertas":self.alertas,"itens":self.itens,"compras":self.entradas,"ignorados":self.ignorados,
+            "pendencias":self.pend,"alertas":self.alertas,"conferencia_ncm":ncm,"itens":self.itens,"compras":self.entradas,"ignorados":self.ignorados,
             "avisos":["Só considera os arquivos enviados: conferir se todas as notas do mês estão aqui.",
-                      "Confere formato e coerência. Não consulta tabela oficial de NCM, regra de ST do estado nem autenticidade ou situação atual da nota.",
+                      "Confere formato e coerência. Não decide se o NCM é o correto e não consulta regra de ST do estado nem autenticidade ou situação atual da nota.",
                       "Receitas sem nota e regime de caixa precisam de conferência à parte."]}
 
 def main(argv=None):
@@ -220,7 +238,10 @@ def main(argv=None):
     p.add_argument("--cnpj",required=True,help="CNPJ da empresa, só números ou com pontuação.")
     p.add_argument("--competencia",required=True,help="AAAA-MM")
     p.add_argument("--anexo",action="append",default=[],metavar="CODIGO=ANEXO",help="Anexo confirmado de um código de serviço nacional.")
+    p.add_argument("--tabela-ncm",type=Path,help="JSON oficial da NCM, baixado do Portal Único Siscomex.")
     a=p.parse_args(argv)
+    try: tabela=Tabela(a.tabela_ncm) if a.tabela_ncm else None
+    except ValueError as e: p.error(str(e))
     cnpj=re.sub(r"[.\-/\s]","",a.cnpj).upper()
     if not re.fullmatch(r"[A-Z0-9]{12}\d{2}",cnpj): p.error("CNPJ inválido.")
     if not re.fullmatch(r"202[67]-(0[1-9]|1[0-2])",a.competencia): p.error("Competência AAAA-MM em 2026 ou 2027.")
@@ -233,7 +254,7 @@ def main(argv=None):
     for c in a.arquivos: arqs+=sorted(f for f in c.rglob("*") if f.suffix.lower()==".xml") if c.is_dir() else [c]
     with localcontext() as ctx:
         ctx.prec=40
-        leitor=Leitor(cnpj,a.competencia,anexos); leitor.ler(arqs)
+        leitor=Leitor(cnpj,a.competencia,anexos,tabela); leitor.ler(arqs)
         if not arqs: leitor.pendencia("-","nenhum XML encontrado")
         r=leitor.resultado()
     print(json.dumps(r,ensure_ascii=False,indent=2))
