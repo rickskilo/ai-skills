@@ -16,3 +16,7 @@ Leia o SKILL.md adequado como contexto ou importe a pasta individual em um clien
 [Guia de instalação, prévia e reversão](GUIA.md) • [Baixar repositório](https://github.com/rickskilo/ai-skills/archive/refs/heads/main.zip)
 
 Com Python 3.10 ou posterior, extraia a pasta e execute `python3 skills_sync.py` ou `py -3 skills_sync.py` para listar o catálogo local. O modo de prévia não altera as skills. A consulta ao GitHub é opcional. Revise o conteúdo antes de instalar.
+
+## Licença
+
+Este repositório usa a [licença MIT](LICENSE). A skill humanizador-ptbr é uma adaptação de [blader/humanizer](https://github.com/blader/humanizer), de Siqi Chen, e tem [arquivo de licença próprio](skills/humanizador-ptbr/LICENSE), com os dois créditos.
